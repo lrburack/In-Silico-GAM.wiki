@@ -22,18 +22,16 @@ The constructor takes six optional parameters: slice width, multiplexing, detect
 <td> The number of NPs pooled per sequenced tube. Use 1 for original, no-multiplex GAM </td>
 <td> 1 </td>
 </tr>
-</tr>
 <tr>
 <td> detection_probability </td>
 <td> float </td>
 <td> The probability that sectioned bead is successfully sequenced </td>
 <td> 1.0 </td>
 </tr>
-</tr>
 <tr>
 <td> pick_slice </td>
 <td> function </td>
-<td> The function called each time a nuclear profile is taken to determine the position along the slice axis for the bottom of the slice. Read more about <a href="https://github.com/lrburack/In-Silico-GAM/wiki/_new#-pick-slice-functions-">pick-slice functions</a>. </td>
+<td> The function called each time a nuclear profile is taken to determine the position along the slice axis for the bottom of the slice. Read more about <a href="https://github.com/lrburack/In-Silico-GAM/wiki/Pick%E2%80%90slice-functions">pick-slice functions</a>. </td>
 <td> GAM.uniform_edges </td>
 </tr>
 </tr>
@@ -47,7 +45,7 @@ The constructor takes six optional parameters: slice width, multiplexing, detect
 <tr>
 <td> homolog_map </td>
 <td> vector of ints </td>
-<td> Loci in the structure with the same homolog_map value will be treated as homologs. Read more about <a href="https://github.com/lrburack/In-Silico-GAM/wiki/_new#-homolog-maps-"> homolog maps</a>. </td>
+<td> Loci in the structure with the same homolog_map value will be treated as homologs. Read more about <a href="https://github.com/lrburack/In-Silico-GAM/wiki/Homolog-Maps"> homolog maps</a>. </td>
 <td> None </td>
 </tr>
 </table>
@@ -96,7 +94,7 @@ Run the experiment over an ensemble of structures.
 </table>
 
 <h4> Returns </h4>
-<p> A dictionary with the following fields.
+<p> A dictionary with the following fields:
 
 ```python
 {
@@ -229,4 +227,148 @@ g.illustrate_NP(ax, structure)
   <img src="https://github.com/lrburack/In-Silico-GAM/assets/121359508/7d6f346e-5580-4a8c-b19a-dcfdb62c2a04">
 </div>
 
+
+
+
+
 <h2> Static Methods </h2>
+
+<h3> results </h3>
+<p>
+Computes results of a GAM experiment from sectioning data
+</p>
+<h4> Parameters </h3>
+<table>
+<tr>
+<td> <b> Parameter </b> </td> <td> <b> Datatype </b> </td> <td> <b> Description </b> </td> <td> <b> Default </b> </td>
+</tr>
+
+<tr>
+<td> sec </td>
+<td> boolean array </td>
+<td> samples x beads numpy array of sectioning data </td>
+<td>  </td>
+</tr>
+</table>
+
+<h4> Returns </h4>
+<p> A dictionary with the following fields: </p>
+
+```python
+{
+    'sectioning_counts': integer array,
+    'cosectioning_counts': integer array,
+    'sectioning_frequency': float array,
+    'cosectioning_frequency': float array,
+    'normalized_cosectioning': float array
+}
+```
+
+
+<h3> collapse_homologs </h3>
+<p>
+Collapses loci into a sectioning array that does not distinguish between homologs
+</p>
+<h4> Parameters </h3>
+<table>
+<tr>
+<td> <b> Parameter </b> </td> <td> <b> Datatype </b> </td> <td> <b> Description </b> </td> <td> <b> Default </b> </td>
+</tr>
+
+<tr>
+<td> sec </td>
+<td> boolean array </td>
+<td> samples x beads numpy array of sectioning data </td>
+<td>  </td>
+</tr>
+
+
+<tr>
+<td> homolog_map </td>
+<td> vector of ints </td>
+<td> Loci in the structure with the same homolog_map value will be treated as homologs. Read more about <a href="https://github.com/lrburack/In-Silico-GAM/wiki/Homolog-Maps"> homolog maps</a>. </td>
+<td>  </td>
+</tr>
+</table>
+
+<h4> Returns </h4>
+<p> A collapsed array of sectioning data that does not distinguish between homologs </p>
+
+
+
+<h3> multiplex </h3>
+<p>
+Aggregates sectioning from NPs as though it was pooled in a single tube. Will randomly reorder samples.
+</p>
+<h4> Parameters </h3>
+<table>
+<tr>
+<td> <b> Parameter </b> </td> <td> <b> Datatype </b> </td> <td> <b> Description </b> </td> <td> <b> Default </b> </td>
+</tr>
+
+<tr>
+<td> sec </td>
+<td> boolean array </td>
+<td> samples x beads numpy array of sectioning data </td>
+<td>  </td>
+</tr>
+
+<tr>
+<td> multiplexing </td>
+<td> int </td>
+<td> The number of NPs pooled per sequenced tube. Use 1 for original, no-multiplex GAM </td>
+<td>  </td>
+</tr>
+</table>
+
+<h4> Returns </h4>
+<p> A boolean array of multiplexed sectioning data </p>
+
+
+
+<h3> detect </h3>
+<p>
+
+</p>
+<h4> Parameters </h3>
+<table>
+<tr>
+<td> <b> Parameter </b> </td> <td> <b> Datatype </b> </td> <td> <b> Description </b> </td> <td> <b> Default </b> </td>
+</tr>
+
+<tr>
+<td> sec </td>
+<td> boolean array </td>
+<td> samples x beads numpy array of sectioning data </td>
+<td>  </td>
+</tr>
+
+<tr>
+<td> detection_probability </td>
+<td> float </td>
+<td> The probability that sectioned bead is successfully sequenced </td>
+<td>  </td>
+</tr>
+</table>
+
+<h4> Returns </h4>
+<p> A boolean array of filtered sectioning data </p>
+
+
+
+<h3> uniform_radius </h3>
+<p>
+A default <a href="https://github.com/lrburack/In-Silico-GAM/wiki/Pick%E2%80%90slice-function">pick-slice function</a> which uniformly samples the sphere defined by nuclear_radius. Recommended for most structures.
+</p>
+
+<h4> Returns </h4>
+<p> a position for the bottom of the slice </p>
+
+
+<h3> uniform_edges </h3>
+<p>
+A default <a href="https://github.com/lrburack/In-Silico-GAM/wiki/Pick%E2%80%90slice-function">pick-slice function</a> which choses the position for the bottom of the slice uniformly between the minimum and maximum positions of beads along the slice axis
+</p>
+
+<h4> Returns </h4>
+<p> a position for the bottom of the slice </p>
