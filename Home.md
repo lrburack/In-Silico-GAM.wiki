@@ -9,6 +9,8 @@ Wiki contents:
  - Pick-Slice Functions: How to define your own procedure for choosing slice positions
  - utilities.py: Some useful functions for preparing structures
 
+Also see <a href="https://github.com/lrburack/In-Silico-GAM/blob/main/example.ipynb"> example.ipynb</a> for a simple demonstration and some pretty pictures
+
 <div align="center">
 
 <img src="https://github.com/lrburack/In-Silico-GAM/assets/121359508/2e591c34-fc7a-42c7-9165-0147fa65746e">
