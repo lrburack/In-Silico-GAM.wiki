@@ -1,4 +1,3 @@
-<h1> utilities.py </h1>
 <p>
 utilities.py contains a few functions to help process structures. 
 </p>
