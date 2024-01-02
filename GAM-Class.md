@@ -3,6 +3,7 @@ The GAM class contains the parameters of the simulation and all the functions ne
 <p>
 The constructor takes six optional parameters: slice width, multiplexing, detection probability, 'pick-slice' function, nuclear radius, and homolog map.
 </p>
+<h4> Parameters </h3>
 <table>
 <tr>
 <td> <b> Parameter </b> </td> <td> <b> Datatype </b> </td> <td> <b> Description </b> </td> <td> <b> Default </b> </td>
@@ -49,5 +50,5 @@ The constructor takes six optional parameters: slice width, multiplexing, detect
 <td> None </td>
 </tr>
 </table>
-<h2> Returns </h2>
+<h4> Returns </h4>
 <p> A GAM object </p>
