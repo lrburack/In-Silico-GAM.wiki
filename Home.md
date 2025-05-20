@@ -1,5 +1,5 @@
-<h2> This is documentation :) </h2>
-Use the navigation bar on the right to find stuff.  
+<h2> In-Silico-GAM Documentation </h2>
+Use the bar on the right to navigate
 
 <br></br>  
 
